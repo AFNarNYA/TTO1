@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deutscher Orden | Teutonic Order</title>
+    <!-- Подключение мрачных аутентичных готических шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+    <style>
+        /* Глобальные переменные для легкой кастомизации */
+        :root {
+            --gold: #d4af37;
+            --gold-bright: #ffdf7a;
+            --dark-bg: #0a0a0a;
+            --card-bg: #121212;
+            --border-color: #262626;
+            --text-gray: #b3b3b3;
+        }
+
+        /* Обнуление и базовые стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #e6e6e6;
+            font-family: 'Cinzel', serif;
+            line-height: 1.8;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.05), transparent 40%),
+                radial-gradient(circle at 20% 80%, rgba(255, 255, 255, 0.02), transparent 30%);
+        }
+
+        /* Кастомный скроллбар в стиле ордена */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-bright);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Шапка с эффектом размытия заднего плана (Glassmorphism) */
+        header {
+            background-color: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.8);
+        }
+
+        .nav-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #ffffff;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px rgba(255,255,255,0.2);
+        }
+
+        /* Настоящий аутентичный Тевтонский Крест на чистом CSS */
+        .cross {
+            width: 32px;
+            height: 32px;
+            background: #ffffff;
+            position: relative;
+            clip-path: polygon(
+                38% 0%, 62% 0%, 55% 35%, 100% 25%, 100% 45%, 90% 50%, 100% 55%, 100% 75%, 55% 65%, 62% 100%, 38% 100%, 45% 65%, 0% 75%, 0% 55%, 10% 50%, 0% 45%, 0% 25%, 45% 35%
+            );
+            filter: drop-shadow(0 0 4px rgba(214,175,87,0.6));
+            transition: transform 0.8s ease;
+        }
+        
+        .logo:hover .cross {
+            transform: rotate(180deg);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background: var(--gold);
+            transition: all 0.4s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-bright);
+            text-shadow: 0 0 10px rgba(214,175,87,0.4);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Кинематографичный Hero-блок */
+        .hero {
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(10, 10, 10, 1)), 
+                        url('http://googleusercontent.com/image_collection/image_retrieval/1537272384781436395_0') no-repeat center center/cover;
+            padding: 220px 0 160px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        /* Эффект летающей мистической пыли/пепла на фоне */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, transparent 20%, var(--dark-bg) 80%), url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"%3E%3Ccircle cx="10" cy="10" r="1" fill="rgba(214,175,87,0.15)"/%3E%3Ccircle cx="50" cy="60" r="1.5" fill="rgba(255,255,255,0.1)"/%3E%3Ccircle cx="80" cy="30" r="0.8" fill="rgba(214,175,87,0.2)"/%3E%3C/svg%3E');
+            animation: ambientParticles 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes ambientParticles {
+            0% { background-position: 0 0; }
+            100% { background-position: 100px 500px; }
+        }
+
+        .hero h1 {
+            font-family: 'UnifrakturMaguntia', serif;
+            font-size: 5.5rem;
+            color: #ffffff;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(0,0,0,0.9), 0 0 30px rgba(214,175,87,0.2);
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--gold);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            max-width: 750px;
+            margin: 0 auto 50px auto;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+            animation: fadeInUp 1.8s ease-out;
+        }
+
+        /* Мощная готическая кнопка */
+        .btn {
+            display: inline-block;
+            padding: 16px 45px;
+            background-color: transparent;
+            color: #ffffff;
+            border: 1px solid var(--gold);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+            box-shadow: 0 0 10px rgba(214,175,87,0.1);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: 1px solid transparent;
+            box-sizing: border-box;
+            transition: all 0.5s;
+        }
+
+        .btn:hover {
+            background-color: var(--gold);
+            color: #000000;
+            font-weight: 700;
+            box-shadow: 0 0 25px rgba(214,175,87,0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Заголовки секций */
+        .section-title {
+            text-align: center;
+            font-size: 2.4rem;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 70px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '♦';
+            display: block;
+            font-size: 1rem;
+            color: var(--gold);
+            margin: 15px auto 0 auto;
+            width: 150px;
+            text-align: center;
+            border-left: 50px solid var(--border-color);
+            border-right: 50px solid var(--border-color);
+            letter-spacing: 0;
+            line-height: 1;
+        }
+
+        /* Секция About */
+        .about {
+            padding: 120px 0;
+            background-color: var(--dark-bg);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 25px;
+            color: var(--text-gray);
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .about-text em {
+            color: #fff;
+            font-style: normal;
+            border-bottom: 1px dashed var(--gold);
+        }
+
+        /* Эпичная цитата */
+        .quote-box {
+            background: linear-gradient(90deg, rgba(214,175,87,0.05), transparent);
+            border-left: 2px solid var(--gold);
+            padding: 30px;
+            font-style: italic;
+            color: #ffffff;
+            font-size: 1.1rem;
+            margin: 30px 0;
+            line-height: 1.7;
+            position: relative;
+            box-shadow: inset 10px 0 20px rgba(0,0,0,0.3);
+        }
+
+        .quote-box::before {
+            content: '“';
+            font-family: 'Cinzel', serif;
+            position: absolute;
+            top: -10px; left: 10px;
+            font-size: 4rem;
+            color: rgba(214,175,87,0.15);
+        }
+
+        /* Иерархия и Карточки */
+        .hierarchy {
+            padding: 120px 0;
+            background-color: #050505;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 45px 30px;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            border: 1px solid transparent;
+            transition: all 0.4s;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background-color: #161616;
+            border-color: rgba(214,175,87,0.3);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7), 0 0 15px rgba(214,175,87,0.05);
+        }
+
+        .card:hover::before {
+            border: 1px solid var(--gold);
+            transform: scale(0.96);
+            opacity: 0.5;
+        }
+
+        /* Разные кастомные готические формы для иконок рангов */
+        .card-icon {
+            width: 45px;
+            height: 45px;
+            background-color: #ffffff;
+            margin: 0 auto 25px auto;
+            transition: all 0.4s ease;
+        }
+
+        /* Формы щитов/крестов через clip-path для каждого ранга */
+        .card:nth-child(1) .card-icon {
+            background-color: var(--gold);
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+        .card:nth-child(2) .card-icon {
+            background-color: #e6e6e6;
+            clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+        }
+        .card:nth-child(3) .card-icon {
+            background-color: #cccccc;
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+        }
+        .card:nth-child(4) .card-icon {
+            background-color: #999999;
+            clip-path: polygon(50% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 50%);
+        }
+
+        .card:hover .card-icon {
+            transform: scale(1.1) rotate(10deg);
+            filter: drop-shadow(0 0 8px var(--gold));
+        }
+
+        .card h3 {
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-size: 1.25rem;
+            letter-spacing: 1.5px;
+        }
+
+        .card p {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Секция Кодекса Чести */
+        .code-section {
+            padding: 120px 0;
+            background-color: var(--dark-bg);
+        }
+
+        .code-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: #070707;
+            border: 1px solid var(--border-color);
+            padding: 50px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+        }
+
+        /* Угловые декоративные элементы для контейнера */
+        .code-container::before {
+            content: '';
+            position: absolute;
+            top: 15px; left: 15px; right: 15px; bottom: 15px;
+            border: 1px solid rgba(214,175,87,0.1);
+            pointer-events: none;
+        }
+
+        .code-category {
+            margin-bottom: 45px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .code-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .code-category h3 {
+            color: var(--gold);
+            text-transform: uppercase;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(214,175,87,0.2);
+            padding-bottom: 8px;
+            font-family: 'Cinzel', serif;
+        }
+
+        .code-item {
+            margin-bottom: 20px;
+            padding-left: 20px;
+            border-left: 1px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .code-item:hover {
+            border-left: 3px solid var(--gold-bright);
+            padding-left: 22px;
+            background: rgba(255,255,255,0.01);
+        }
+
+        .code-item strong {
+            color: #ffffff;
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+        }
+
+        .code-item p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Футер */
+        footer {
+            background-color: #030303;
+            padding: 60px 0;
+            text-align: center;
+            border-top: 1px solid var(--gold);
+            font-size: 0.85rem;
+            color: #555555;
+            letter-spacing: 1px;
+        }
+
+        footer p {
+            margin-bottom: 15px;
+        }
+
+        footer .motto {
+            font-family: 'UnifrakturMaguntia', serif;
+            color: var(--gold);
+            font-size: 2rem;
+            letter-spacing: 0;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(214,175,87,0.2);
+        }
+
+        /* Анимации появления */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Адаптивный дизайн для мобильных */
+        @media (max-width: 768px) {
+            .nav-box {
+                flex-direction: column;
+                gap: 20px;
+                padding: 15px 0;
+            }
+            .nav-links {
+                gap: 20px;
+            }
+            .hero {
+                padding: 15px 0 100px 0;
+            }
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            .hero p {
+                font-size: 0.95rem;
+                letter-spacing: 1.5px;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .code-container {
+                padding: 30px 20px;
+            }
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-box">
+            <div class="logo">
+                <div class="cross"></div>
+                <span>Deutscher Orden</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#structure">Structure</a></li>
+                <li><a href="#code">Code</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Helfen, Wehren, Heilen</h1>
+            <p>"To help, defend, and heal" — A sacred oath carried through the ages.</p>
+            <a href="#about" class="btn">Enter the Citadel</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">The Brotherhood under the Black Cross</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>The Teutonic Order (Latin: <em>Ordo Domus Sanctae Mariae Teutonicorum in Jerusalem</em>) was founded in the late 12th century as a hospital brotherhood, serving to protect and aid those in need.</p>
+                    <p>Driven by strict discipline and unyielding loyalty, the order quickly evolved into an elite military force. White cloaks bearing black crosses became enduring symbols of fortitude, guarding sovereign frontiers and establishing an unbreakable chain of command.</p>
+                </div>
+                <div class="about-text">
+                    <div class="quote-box">
+                        "In essential things unity, in doubtful things liberty, in all things absolute discipline and loyalty."
+                    </div>
+                    <p>Today, we preserve this historical heritage, honor tactical excellence, and uphold the defensive traditions and architectural layout established by the order's sovereign laws.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Structure Section -->
+    <section class="hierarchy" id="structure">
+        <div class="container">
+            <h2 class="section-title">Command Structure</h2>
+            <div class="cards-grid">
+                <!-- Rank 1 -->
+                <div class="card">
+                    <div class="card-icon"></div>
+                    <h3>Supreme Commander</h3>
+                    <p>The ultimate authority and grand leader of the Order. Oversees total strategic operations and final deployment directives.</p>
+                </div>
+                <!-- Rank 2 -->
+                <div class="card">
+                    <div class="card-icon"></div>
+                    <h3>Municipal Director</h3>
+                    <p>Manages regional logistics, garrison management, and strategic security installations under the Command Center's direct oversight.</p>
+                </div>
+                <!-- Rank 3 -->
+                <div class="card">
+                    <div class="card-icon"></div>
+                    <h3>Sector Curator</h3>
+                    <p>Responsible for tactical synchronization, field readiness, and operational efficiency within specified regional sectors.</p>
+                </div>
+                <!-- Rank 4 -->
+                <div class="card">
+                    <div class="card-icon"></div>
+                    <h3>District Prefect</h3>
+                    <p>Maintains local law enforcement, perimeter security, and standard personnel conduct within assigned jurisdictions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code of Conduct Section -->
+    <section class="code-section" id="code">
+        <div class="container">
+            <h2 class="section-title">Military Code of Conduct</h2>
+            
+            <div class="code-container">
+                <!-- Category 1: General Discipline -->
+                <div class="code-category">
+                    <h3>General Discipline</h3>
+                    
+                    <div class="code-item">
+                        <strong>Obedience</strong>
+                        <p>Always follow the orders of your superiors immediately and without question.</p>
+                    </div>
+                    
+                    <div class="code-item">
+                        <strong>Respect</strong>
+                        <p>Address all officers by their rank. Always use "Sir" or "Ma’am" when speaking to superiors.</p>
+                    </div>
+                    
+                    <div class="code-item">
+                        <strong>Professionalism</strong>
+                        <p>Maintain military bearing at all times. No joking, dancing, or unauthorized talking in formations.</p>
+                    </div>
+                </div>
+
+                <!-- Category 2: Communication -->
+                <div class="code-category">
+                    <h3>Communication</h3>
+                    
+                    <div class="code-item">
+                        <strong>Silence</strong>
+                        <p>Absolute silence is required during briefings and tactical operations unless instructed otherwise.</p>
+                    </div>
+                </div>
+
+                <!-- Category 3: Equipment & Territory -->
+                <div class="code-category">
+                    <h3>Equipment & Territory</h3>
+                    
+                    <div class="code-item">
+                        <strong>Weaponry</strong>
+                        <p>Weapons must be holstered in safe zones. Never draw your weapon on a fellow soldier.</p>
+                    </div>
+                    
+                    <div class="code-item">
+                        <strong>Access</strong>
+                        <p>Only authorized personnel are allowed in the Command Center (CC) or Restricted Areas. Unauthorized entry will be treated as treason.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p class="motto">Anno Domini 1190</p>
+            <p>&copy; 2026 Teutonic Order. All rights reserved. Built with unyielding discipline.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
